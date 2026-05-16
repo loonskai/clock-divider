@@ -1,0 +1,29 @@
+[package]
+name = "clock-divider"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+embassy-executor = { version = "0.7", features = ["arch-cortex-m", "executor-thread"] }
+embassy-time = { version = "0.4" }
+embassy-rp = { version = "0.4", features = ["defmt", "time-driver", "rp2040", "critical-section-impl"] }
+embassy-usb = { version = "0.4", features = ["defmt"] }
+embassy-sync = "0.6"
+
+cortex-m = { version = "0.7", features = ["inline-asm"] }
+cortex-m-rt = "0.7"
+portable-atomic = { version = "1", features = ["critical-section"] }
+static_cell = "2.1"
+
+defmt = "1.0"
+defmt-rtt = "0.4"
+panic-probe = { version = "0.3", features = ["print-defmt"] }
+
+heapless = "0.8"
+ssd1306 = "0.9"
+embedded-graphics = "0.8"
+
+[profile.release]
+opt-level = "s"
+debug = 2
+lto = true
